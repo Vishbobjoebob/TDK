@@ -1,0 +1,97 @@
+metadata:
+  title: Third-Body Efficiencies by Reaction ID (from TDK table)
+  notes:
+  - 'IDs correspond to reactions.yaml ordering of TBR steps:'
+  - '1: H + H + M -> H2 + M'
+  - '2: H + OH + M -> H2O + M'
+  - '3: O + O + M -> O2 + M'
+  - '4: N + O + M -> NO + M'
+  - '5: N + N + M -> N2 + M'
+  - '6: CO + O + M -> CO2 + M'
+  - '7: O + H + M -> OH + M'
+  - Species not listed under an ID should default to alpha = 1.0 in your solver.
+third_body_efficiencies_by_id:
+  1:
+    CO: 1.5
+    CO2: 6.4
+    H: 25.0
+    H2: 4.0
+    H2O: 10.0
+    N: 1.0
+    'NO': 1.5
+    N2: 1.5
+    O: 25.0
+    OH: 25.0
+    O2: 1.5
+  2:
+    CO: 3.0
+    CO2: 4.0
+    H: 12.5
+    H2: 5.0
+    H2O: 17.0
+    N: 1.0
+    'NO': 3.0
+    N2: 3.0
+    O: 12.5
+    OH: 12.5
+    O2: 6.0
+  3:
+    CO: 4.0
+    CO2: 8.0
+    H: 12.5
+    H2: 5.0
+    H2O: 5.0
+    N: 10.0
+    'NO': 4.0
+    N2: 4.0
+    O: 12.5
+    OH: 12.5
+    O2: 11.0
+  4:
+    CO: 1.0
+    CO2: 3.0
+    H: 10.0
+    H2: 2.0
+    H2O: 7.0
+    N: 10.0
+    'NO': 1.0
+    N2: 1.0
+    O: 10.0
+    OH: 10.0
+    O2: 1.0
+  5:
+    CO: 1.0
+    CO2: 2.0
+    H: 10.0
+    H2: 2.0
+    H2O: 3.0
+    N: 10.0
+    'NO': 1.0
+    N2: 1.0
+    O: 10.0
+    OH: 10.0
+    O2: 1.0
+  6:
+    CO: 1.0
+    CO2: 5.0
+    H: 1.0
+    H2: 1.0
+    H2O: 1.0
+    N: 1.0
+    'NO': 1.0
+    N2: 2.0
+    O: 1.0
+    OH: 1.0
+    O2: 25.0
+  7:
+    CO: 4.0
+    CO2: 5.0
+    H: 12.5
+    H2: 5.0
+    H2O: 5.0
+    N: 1.0
+    'NO': 4.0
+    N2: 4.0
+    O: 12.5
+    OH: 12.5
+    O2: 5.0

@@ -1,0 +1,150 @@
+# ODK CHON reaction rate set
+# k(T) = A * T^(-N) * exp(-1000 * B / (R * T))
+# Stoichiometry convention:
+#   nu_ij        -> reactants (positive, excludes collider M)
+#   nu_ij_prime  -> products (positive)
+#   nu_ij_hat    -> net = products - reactants
+
+metadata:
+  system: "CHON"
+  temperature_power_convention: "k = A * T^(-N) * exp(-1000*B/(R*T))"
+  units: "cc, K, mol, sec"
+  species: [CO, CO2, H, H2, H2O, N, NO, N2, O, OH, O2]
+
+reactions:
+
+  # -------------------------------
+  # THREE-BODY ASSOCIATION (TBR)
+  # -------------------------------
+
+  - equation: "H + H + M -> H2 + M"
+    id: 1
+    three_body: True
+    arrhenius: {A: 6.4e17, N: 1.0, B: 0.0}
+    nu_ij:        {H: 2}
+    nu_ij_prime:  {H2: 1}
+    nu_ij_hat:    {H: -2, H2: 1}
+
+  - equation: "H + OH + M -> H2O + M"
+    id: 2
+    three_body: True
+    arrhenius: {A: 8.4e21, N: 2.0, B: 0.0}
+    nu_ij:        {H: 1, OH: 1}
+    nu_ij_prime:  {H2O: 1}
+    nu_ij_hat:    {H: -1, OH: -1, H2O: 1}
+
+  - equation: "O + O + M -> O2 + M"
+    id: 3
+    three_body: True
+    arrhenius: {A: 1.9e13, N: 0.0, B: -1.79}
+    nu_ij:        {O: 2}
+    nu_ij_prime:  {O2: 1}
+    nu_ij_hat:    {O: -2, O2: 1}
+
+  - equation: "N + O + M -> NO + M"
+    id: 4
+    three_body: True
+    arrhenius: {A: 6.4e16, N: 0.5, B: 0.0}
+    nu_ij:        {N: 1, O: 1}
+    nu_ij_prime:  {"NO": 1}
+    nu_ij_hat:    {N: -1, O: -1, "NO": 1}
+
+  - equation: "N + N + M -> N2 + M"
+    id: 5
+    three_body: True
+    arrhenius: {A: 3.0e14, N: 0.0, B: -0.99}
+    nu_ij:        {N: 2}
+    nu_ij_prime:  {N2: 1}
+    nu_ij_hat:    {N: -2, N2: 1}
+
+  - equation: "CO + O + M -> CO2 + M"
+    id: 6
+    three_body: True
+    arrhenius: {A: 1.0e14, N: 0.0, B: 0.0}
+    nu_ij:        {CO: 1, O: 1}
+    nu_ij_prime:  {CO2: 1}
+    nu_ij_hat:    {CO: -1, O: -1, CO2: 1}
+
+  - equation: "O + H + M -> OH + M"
+    id: 7
+    three_body: True
+    arrhenius: {A: 3.62e18, N: 1.0, B: 0.0}
+    nu_ij:        {O: 1, H: 1}
+    nu_ij_prime:  {OH: 1}
+    nu_ij_hat:    {O: -1, H: -1, OH: 1}
+
+  # -------------------------------
+  # TWO-BODY REACTIONS
+  # -------------------------------
+
+  - equation: "O2 + H -> O + OH"
+    id: 8
+    three_body: False
+    arrhenius: {A: 2.2e14, N: 0.0, B: 16.8}
+    nu_ij:        {O2: 1, H: 1}
+    nu_ij_prime:  {O: 1, OH: 1}
+    nu_ij_hat:    {O2: -1, H: -1, O: 1, OH: 1}
+
+  - equation: "H2 + O -> H + OH"
+    id: 9
+    three_body: False
+    arrhenius: {A: 1.8e10, N: -1.0, B: 8.9}
+    nu_ij:        {H2: 1, O: 1}
+    nu_ij_prime:  {H: 1, OH: 1}
+    nu_ij_hat:    {H2: -1, O: -1, H: 1, OH: 1}
+
+  - equation: "H2 + OH -> H2O + H"
+    id: 10
+    three_body: False
+    arrhenius: {A: 2.2e13, N: 0.0, B: 5.15}
+    nu_ij:        {H2: 1, OH: 1}
+    nu_ij_prime:  {H2O: 1, H: 1}
+    nu_ij_hat:    {H2: -1, OH: -1, H2O: 1, H: 1}
+
+  - equation: "OH + OH -> H2O + O"
+    id: 11
+    three_body: False
+    arrhenius: {A: 6.3e12, N: 0.0, B: 1.0}
+    nu_ij:        {OH: 2}
+    nu_ij_prime:  {H2O: 1, O: 1}
+    nu_ij_hat:    {OH: -2, H2O: 1, O: 1}
+
+  - equation: "CO + OH -> CO2 + H"
+    id: 12
+    three_body: False
+    arrhenius: {A: 1.5e7, N: -1.3, B: -0.765}
+    nu_ij:        {CO: 1, OH: 1}
+    nu_ij_prime:  {CO2: 1, H: 1}
+    nu_ij_hat:    {CO: -1, OH: -1, CO2: 1, H: 1}
+
+  - equation: "N2 + O -> NO + N"
+    id: 13
+    three_body: False
+    arrhenius: {A: 7.6e13, N: 0.0, B: 75.5}
+    nu_ij:        {N2: 1, O: 1}
+    nu_ij_prime:  {"NO": 1, N: 1}
+    nu_ij_hat:    {N2: -1, O: -1, "NO": 1, N: 1}
+
+  - equation: "O2 + N -> NO + O"
+    id: 14
+    three_body: False
+    arrhenius: {A: 6.4e9, N: -1.0, B: 6.25}
+    nu_ij:        {O2: 1, N: 1}
+    nu_ij_prime:  {"NO": 1, O: 1}
+    nu_ij_hat:    {O2: -1, N: -1, "NO": 1, O: 1}
+
+  - equation: "CO + O -> CO2"
+    id: 15
+    three_body: False
+    arrhenius: {A: 2.5e6, N: 0.0, B: 3.18}
+    nu_ij:        {CO: 1, O: 1}
+    nu_ij_prime:  {CO2: 1}
+    nu_ij_hat:    {CO: -1, O: -1, CO2: 1}
+
+  - equation: "CO2 + O -> CO + O2"
+    id: 16
+    three_body: False
+    arrhenius: {A: 1.7e13, N: 0.0, B: 52.7}
+    nu_ij:        {CO2: 1, O: 1}
+    nu_ij_prime:  {CO: 1, O2: 1}
+    nu_ij_hat:    {CO2: -1, O: -1, CO: 1, O2: 1}
